@@ -1,0 +1,65 @@
+name: Sync & Deploy Quark-First Family TVBox Config
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "0 20 * * *" # UTC 20:00 = 北京时间每日 04:00 自动同步上游
+  workflow_dispatch:
+
+concurrency:
+  group: family-config-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Validate upstream, rebuild both profiles and test
+        run: |
+          python build_quark_family.py
+          node --check family.js
+          node tests/check.mjs
+          python build_quark_family.py --publish --base-url "${{ steps.pages.outputs.base_url }}"
+      - name: Commit synced profiles if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add family_quark.json family_native.json storehouse.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: sync validated family profiles"
+            git push
+          fi
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: sync-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

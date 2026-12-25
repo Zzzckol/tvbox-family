@@ -1,0 +1,102 @@
+{
+  "spider": "https://qist.wyfc.qzz.io/jar/spider.jar;md5;93329a25dc76e1485e1f97ca740c8ac3",
+  "sites": [
+    {
+      "key": "木偶",
+      "name": "木偶 · 原生",
+      "type": 3,
+      "api": "csp_PanWebShare",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "filterable": 1,
+      "ext": {
+        "site": [
+          "https://123.666291.xyz"
+        ]
+      },
+      "timeout": 15
+    },
+    {
+      "key": "玩偶",
+      "name": "玩偶 · 原生",
+      "type": 3,
+      "api": "csp_Wogg",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "filterable": 1,
+      "ext": {
+        "site": [
+          "https://woggpan.888484.xyz"
+        ]
+      },
+      "timeout": 15
+    },
+    {
+      "key": "多多",
+      "name": "多多 · 原生",
+      "type": 3,
+      "api": "csp_PanWebShare",
+      "searchable": 1,
+      "quickSearch": 0,
+      "changeable": 0,
+      "filterable": 1,
+      "ext": {
+        "site": [
+          "https://tv.yydsys.cc"
+        ]
+      },
+      "timeout": 15
+    },
+    {
+      "key": "配置中心",
+      "name": "配置 • 中心",
+      "type": 3,
+      "api": "csp_Config",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "filterable": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.597
+      },
+      "indexs": 0
+    },
+    {
+      "key": "夸克网盘",
+      "name": "夸克 • 网盘",
+      "type": 3,
+      "api": "csp_PanQuark",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "filterable": 0,
+      "style": {
+        "type": "list",
+        "ratio": 1.433
+      }
+    },
+    {
+      "key": "push_agent",
+      "name": "手机｜推送",
+      "type": 3,
+      "api": "csp_Push",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_豆瓣",
+      "name": "豆瓣 · 原版",
+      "type": 3,
+      "api": "https://qist.wyfc.qzz.io/js/豆瓣.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "filterable": 0
+    }
+  ]
+}

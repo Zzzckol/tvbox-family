@@ -1,0 +1,12 @@
+{
+  "urls": [
+    {
+      "name": "夸克精搜 · OK影视",
+      "url": "./family_quark.json"
+    },
+    {
+      "name": "原生兼容 · 影视仓",
+      "url": "./family_native.json"
+    }
+  ]
+}
